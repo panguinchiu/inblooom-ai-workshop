@@ -1,0 +1,1462 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>印花樂 AI 工作坊｜部門痛點診斷與首月行動計畫</title>
+  <meta name="description" content="印花樂 AI 工作坊紀錄資訊網站：整理各部門痛點、AI 解法、預期效益、首月優先行動、資安治理與 AI 策略建議。">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='28' fill='%23d85a6a'/%3E%3Ccircle cx='24' cy='22' r='7' fill='%23fff8ef'/%3E%3Cpath d='M34 10a24 24 0 0 1 18 38A32 32 0 0 0 18 52 24 24 0 0 1 34 10z' fill='%232f7d77' opacity='.78'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      --paper: #fff8ef;
+      --paper-2: #fbefe0;
+      --ink: #282321;
+      --muted: #6e625b;
+      --line: rgba(72, 55, 43, .18);
+      --rose: #d85a6a;
+      --terra: #b56a3f;
+      --teal: #2f7d77;
+      --leaf: #6b8f55;
+      --gold: #d4a541;
+      --blue: #426b8f;
+      --shadow: 0 18px 60px rgba(49, 35, 25, .16);
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background:
+        linear-gradient(180deg, rgba(255, 248, 239, .9), rgba(251, 239, 224, .96)),
+        url("assets/pattern_white_wash.png");
+      line-height: 1.75;
+    }
+
+    a { color: inherit; }
+
+    .hero {
+      min-height: 92vh;
+      display: grid;
+      align-items: end;
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      color: #fffdf8;
+      padding: 32px clamp(20px, 5vw, 72px) 44px;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+      background:
+        linear-gradient(95deg, rgba(31, 25, 22, .9) 0%, rgba(31, 25, 22, .72) 48%, rgba(31, 25, 22, .28) 100%),
+        linear-gradient(180deg, rgba(31, 25, 22, .18), rgba(31, 25, 22, .46)),
+        url("assets/inblooom-hero-single.jpg") center / cover no-repeat;
+      filter: blur(1.4px) saturate(.95);
+      transform: scale(1.018);
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0;
+      z-index: -1;
+      height: 38%;
+      background: linear-gradient(0deg, var(--paper), rgba(255, 248, 239, 0));
+    }
+
+    .nav {
+      position: absolute;
+      top: 24px;
+      left: clamp(20px, 5vw, 72px);
+      right: clamp(20px, 5vw, 72px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      color: #fffdf8;
+      z-index: 2;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      letter-spacing: .04em;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 34% 33%, #fff 0 12%, transparent 13%),
+        conic-gradient(from 35deg, var(--rose), var(--gold), var(--teal), var(--rose));
+      box-shadow: 0 0 0 2px rgba(255, 255, 255, .72);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 18px;
+      font-size: 14px;
+      color: rgba(255, 253, 248, .88);
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      border-bottom: 1px solid rgba(255, 253, 248, .32);
+    }
+
+    .hero-content {
+      max-width: 760px;
+      padding-top: 120px;
+      padding-bottom: 52px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 18px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: rgba(255, 253, 248, .86);
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 42px;
+      height: 2px;
+      background: var(--gold);
+    }
+
+    h1, h2, h3, p { margin-top: 0; }
+
+    h1 {
+      max-width: 700px;
+      margin-bottom: 22px;
+      font-size: clamp(38px, 6.2vw, 72px);
+      line-height: 1.12;
+      font-weight: 800;
+      letter-spacing: 0;
+    }
+
+    .hero-lede {
+      max-width: 690px;
+      margin-bottom: 28px;
+      color: rgba(255, 253, 248, .9);
+      font-size: clamp(17px, 2vw, 22px);
+      line-height: 1.75;
+    }
+
+    .hero-actions, .button-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: 11px 18px;
+      border: 1px solid rgba(255, 253, 248, .54);
+      border-radius: 999px;
+      text-decoration: none;
+      color: #fffdf8;
+      background: rgba(255, 253, 248, .13);
+      backdrop-filter: blur(12px);
+      font-weight: 700;
+      transition: transform .2s ease, background .2s ease, border .2s ease;
+    }
+
+    .button.primary {
+      color: #2a211c;
+      background: #fff4dd;
+      border-color: #fff4dd;
+    }
+
+    .button:hover {
+      transform: translateY(-2px);
+      background: rgba(255, 253, 248, .22);
+    }
+
+    .button.primary:hover { background: #ffe8bb; }
+
+    main {
+      overflow: hidden;
+    }
+
+    section {
+      padding: 86px clamp(20px, 5vw, 72px);
+    }
+
+    .inner {
+      width: min(1180px, 100%);
+      margin: 0 auto;
+    }
+
+    .section-head {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(280px, 420px);
+      gap: 28px;
+      align-items: end;
+      margin-bottom: 34px;
+    }
+
+    .section-kicker {
+      margin-bottom: 8px;
+      color: var(--terra);
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: .12em;
+    }
+
+    h2 {
+      max-width: 780px;
+      margin-bottom: 0;
+      font-size: clamp(30px, 4vw, 52px);
+      line-height: 1.15;
+      letter-spacing: 0;
+    }
+
+    .section-head p {
+      margin-bottom: 0;
+      color: var(--muted);
+    }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: -50px;
+      position: relative;
+      z-index: 3;
+    }
+
+    .metric {
+      min-height: 148px;
+      padding: 22px;
+      background: rgba(255, 253, 248, .9);
+      border: 1px solid rgba(255, 255, 255, .8);
+      box-shadow: var(--shadow);
+      border-radius: 8px;
+    }
+
+    .metric strong {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--teal);
+      font-size: clamp(28px, 4vw, 42px);
+      line-height: 1;
+    }
+
+    .metric span {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .story-grid {
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap: 34px;
+      align-items: stretch;
+    }
+
+    .story-panel {
+      padding: 30px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background:
+        linear-gradient(160deg, rgba(255, 255, 255, .82), rgba(255, 245, 231, .88)),
+        url("assets/pattern_pink_tile.png") center / 190px;
+    }
+
+    .story-panel h3 {
+      margin-bottom: 12px;
+      font-size: 24px;
+      line-height: 1.25;
+    }
+
+    .story-panel p {
+      color: var(--muted);
+    }
+
+    .flow {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(140px, 1fr));
+      gap: 10px;
+      margin-top: 24px;
+    }
+
+    .flow-step {
+      padding: 18px;
+      min-height: 140px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, .72);
+    }
+
+    .flow-step b {
+      display: block;
+      color: var(--rose);
+      font-size: 13px;
+      margin-bottom: 8px;
+    }
+
+    .flow-step span {
+      display: block;
+      font-weight: 700;
+      line-height: 1.45;
+    }
+
+    .department-tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 0 0 14px;
+      margin-bottom: 18px;
+      scrollbar-width: thin;
+    }
+
+    .tab {
+      flex: 0 0 auto;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 9px 14px;
+      background: rgba(255, 255, 255, .66);
+      color: var(--ink);
+      font: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background .2s ease, border .2s ease, color .2s ease;
+    }
+
+    .tab[aria-selected="true"] {
+      color: #fff;
+      border-color: var(--teal);
+      background: var(--teal);
+    }
+
+    .department-view {
+      display: grid;
+      grid-template-columns: .85fr 1.15fr;
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    .dept-card, .insight-card, .tool-card, .security-card, .timeline-card {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(255, 253, 248, .9);
+      box-shadow: 0 14px 42px rgba(52, 38, 30, .08);
+    }
+
+    .dept-card {
+      padding: 28px;
+      background:
+        linear-gradient(155deg, rgba(255, 253, 248, .94), rgba(245, 230, 213, .92)),
+        url("assets/pattern_white_wash.png") center / cover;
+    }
+
+    .dept-card h3 {
+      margin-bottom: 12px;
+      font-size: clamp(26px, 4vw, 42px);
+      line-height: 1.12;
+    }
+
+    .dept-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      min-height: 30px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      color: var(--muted);
+      background: rgba(255, 255, 255, .75);
+      border: 1px solid var(--line);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .dept-fields {
+      display: grid;
+      gap: 14px;
+    }
+
+    .dept-field {
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+    }
+
+    .dept-field b {
+      display: block;
+      color: var(--terra);
+      font-size: 13px;
+      margin-bottom: 6px;
+      letter-spacing: .08em;
+    }
+
+    .dept-field p {
+      margin-bottom: 0;
+      color: var(--muted);
+    }
+
+    .dept-visual {
+      display: grid;
+      grid-template-rows: auto 1fr;
+      gap: 16px;
+    }
+
+    .impact-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .impact {
+      min-height: 118px;
+      padding: 16px;
+      border-radius: 8px;
+      color: #fff;
+      background: var(--blue);
+    }
+
+    .impact:nth-child(2) { background: var(--leaf); }
+    .impact:nth-child(3) { background: var(--rose); }
+
+    .impact b {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 13px;
+      color: rgba(255, 255, 255, .75);
+    }
+
+    .impact span {
+      display: block;
+      font-weight: 800;
+      line-height: 1.35;
+    }
+
+    .insight-card {
+      padding: 26px;
+    }
+
+    .insight-card h4 {
+      margin: 0 0 12px;
+      color: var(--teal);
+      font-size: 20px;
+    }
+
+    .insight-card p {
+      margin-bottom: 0;
+      color: var(--muted);
+    }
+
+    .lens-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .lens {
+      padding: 14px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: rgba(255, 248, 239, .72);
+    }
+
+    .lens b {
+      display: block;
+      margin-bottom: 6px;
+      color: var(--terra);
+      font-size: 12px;
+      letter-spacing: .08em;
+    }
+
+    .lens span {
+      display: block;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(255, 253, 248, .95);
+      box-shadow: 0 14px 42px rgba(52, 38, 30, .08);
+    }
+
+    .record-title {
+      margin-bottom: 22px;
+      padding-top: 8px;
+    }
+
+    .record-title h2 {
+      margin-bottom: 10px;
+      font-size: clamp(30px, 4vw, 50px);
+    }
+
+    .record-title p {
+      max-width: 760px;
+      margin-bottom: 0;
+      color: var(--muted);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 980px;
+      font-size: 15px;
+    }
+
+    th, td {
+      vertical-align: top;
+      text-align: left;
+      padding: 18px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    th {
+      color: #fff;
+      background: #3b3430;
+      font-size: 13px;
+      letter-spacing: .08em;
+      white-space: nowrap;
+    }
+
+    td:first-child {
+      font-weight: 800;
+      color: var(--teal);
+      white-space: nowrap;
+    }
+
+    tbody tr:hover {
+      background: rgba(212, 165, 65, .08);
+    }
+
+    .tools-grid, .security-grid, .advice-grid, .timeline {
+      display: grid;
+      gap: 16px;
+    }
+
+    .tools-grid {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+
+    .advice-divider {
+      margin-bottom: 44px;
+      padding-top: 44px;
+      border-top: 1px solid var(--line);
+    }
+
+    .advice-divider h2 {
+      margin-bottom: 12px;
+      font-size: clamp(34px, 5vw, 60px);
+    }
+
+    .advice-divider p {
+      max-width: 820px;
+      margin-bottom: 0;
+      color: var(--muted);
+    }
+
+    .tool-card {
+      min-height: 210px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .tool-card b {
+      color: var(--teal);
+      font-size: 14px;
+    }
+
+    .tool-card h3 {
+      margin: 10px 0;
+      font-size: 21px;
+      line-height: 1.28;
+    }
+
+    .tool-card p {
+      margin-bottom: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .security-section {
+      color: #fffdf8;
+      background:
+        linear-gradient(145deg, rgba(37, 50, 47, .96), rgba(51, 42, 36, .96)),
+        url("assets/inblooom-detail.jpg") center / cover no-repeat;
+    }
+
+    .security-section .section-kicker { color: #f2c765; }
+    .security-section .section-head p { color: rgba(255, 253, 248, .76); }
+
+    .security-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .security-card {
+      padding: 24px;
+      color: var(--ink);
+      background: rgba(255, 253, 248, .92);
+    }
+
+    .security-card h3 {
+      margin-bottom: 12px;
+      font-size: 22px;
+    }
+
+    .security-card ul, .timeline-card ul, .advice-card ul {
+      margin: 0;
+      padding-left: 20px;
+    }
+
+    .security-card li, .timeline-card li, .advice-card li {
+      margin: 8px 0;
+    }
+
+    .classification {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .class-item {
+      padding: 16px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, .76);
+      border: 1px solid var(--line);
+    }
+
+    .class-item b {
+      display: block;
+      margin-bottom: 6px;
+      color: var(--terra);
+    }
+
+    .advice-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .advice-card {
+      min-height: 270px;
+      padding: 22px;
+      border-radius: 8px;
+      color: #fff;
+      background: #3f6159;
+    }
+
+    .advice-card:nth-child(2) { background: #765445; }
+    .advice-card:nth-child(3) { background: #405b78; }
+    .advice-card:nth-child(4) { background: #8a4e58; }
+
+    .advice-card b {
+      display: block;
+      margin-bottom: 12px;
+      color: rgba(255, 255, 255, .76);
+      font-size: 13px;
+      letter-spacing: .08em;
+    }
+
+    .advice-card h3 {
+      margin-bottom: 12px;
+      font-size: 24px;
+      line-height: 1.25;
+    }
+
+    .advice-card p, .advice-card li {
+      color: rgba(255, 255, 255, .86);
+    }
+
+    .timeline {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      counter-reset: week;
+    }
+
+    .agent-grid {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .agent-step {
+      min-height: 180px;
+      padding: 20px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: rgba(255, 253, 248, .92);
+      box-shadow: 0 14px 42px rgba(52, 38, 30, .08);
+    }
+
+    .agent-step b {
+      display: block;
+      margin-bottom: 10px;
+      color: var(--teal);
+      font-size: 13px;
+      letter-spacing: .08em;
+    }
+
+    .agent-step h3 {
+      margin-bottom: 10px;
+      font-size: 19px;
+      line-height: 1.28;
+    }
+
+    .agent-step p {
+      margin-bottom: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .source-list {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .source-item {
+      padding: 22px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: rgba(255, 253, 248, .9);
+      box-shadow: 0 14px 42px rgba(52, 38, 30, .08);
+    }
+
+    .source-item b {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--terra);
+    }
+
+    .source-item p {
+      margin-bottom: 0;
+      color: var(--muted);
+    }
+
+    .timeline-card {
+      position: relative;
+      min-height: 250px;
+      padding: 24px;
+      overflow: hidden;
+    }
+
+    .timeline-card::before {
+      counter-increment: week;
+      content: "0" counter(week);
+      position: absolute;
+      right: 16px;
+      bottom: -16px;
+      color: rgba(216, 90, 106, .12);
+      font-size: 88px;
+      font-weight: 900;
+      line-height: 1;
+    }
+
+    .timeline-card h3 {
+      margin-bottom: 12px;
+      color: var(--teal);
+      font-size: 22px;
+    }
+
+    .warning {
+      border-top: 1px solid var(--line);
+      background: #342b27;
+      color: #fff7ea;
+    }
+
+    .warning-box {
+      display: grid;
+      grid-template-columns: .8fr 1.2fr;
+      gap: 26px;
+      padding: 30px;
+      border: 1px solid rgba(255, 255, 255, .2);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, .07);
+    }
+
+    .warning-box h2 {
+      font-size: clamp(26px, 4vw, 42px);
+    }
+
+    .warning-box p {
+      margin-bottom: 0;
+      color: rgba(255, 247, 234, .82);
+    }
+
+    .warning .footer-sources {
+      margin-top: 28px;
+      margin-bottom: 0;
+      padding-top: 28px;
+      padding-bottom: 0;
+      border-top: 1px solid rgba(255, 255, 255, .18);
+      border-bottom: 0;
+    }
+
+    .warning .footer-sources .section-head {
+      margin-bottom: 18px;
+    }
+
+    .warning .footer-sources .section-head p {
+      color: rgba(255, 247, 234, .76);
+    }
+
+    .warning .footer-sources h2 {
+      color: #fff7ea;
+      font-size: clamp(24px, 3vw, 34px);
+    }
+
+    footer {
+      padding: 28px clamp(20px, 5vw, 72px);
+      color: var(--muted);
+      background: #fffdf8;
+      border-top: 1px solid var(--line);
+      font-size: 13px;
+    }
+
+    .footer-sources {
+      padding: 0 0 26px;
+      margin-bottom: 22px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .footer-sources .section-head {
+      margin-bottom: 18px;
+    }
+
+    .footer-sources h2 {
+      font-size: clamp(24px, 3vw, 34px);
+    }
+
+    .footer-sources .source-item {
+      padding: 18px;
+      box-shadow: none;
+      background: rgba(255, 248, 239, .72);
+    }
+
+    footer .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 980px) {
+      .section-head, .story-grid, .department-view, .warning-box {
+        grid-template-columns: 1fr;
+      }
+
+      .metrics, .tools-grid, .classification, .advice-grid, .timeline, .agent-grid, .source-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .flow {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 680px) {
+      .nav {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .hero {
+        min-height: 88vh;
+        padding-bottom: 32px;
+      }
+
+      .hero-content {
+        padding-top: 92px;
+      }
+
+      section {
+        padding: 62px 18px;
+      }
+
+      .metrics, .impact-strip, .tools-grid, .classification, .advice-grid, .timeline, .agent-grid, .source-list, .lens-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .flow {
+        grid-template-columns: 1fr;
+      }
+
+      .metric, .story-panel, .dept-card, .insight-card, .security-card, .warning-box {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <nav class="nav" aria-label="頁面導覽">
+      <div class="brand"><span class="brand-mark" aria-hidden="true"></span><span>印花樂 AI 工作坊</span></div>
+      <div class="nav-links">
+        <a href="#departments">部門診斷</a>
+        <a href="#harness">Harness Engineering</a>
+        <a href="#security">資料安全</a>
+        <a href="#advice">AI 洞察</a>
+      </div>
+    </nav>
+    <div class="hero-content">
+      <p class="eyebrow">Workshop Intelligence Site</p>
+      <h1>印花樂AI工作坊</h1>
+      <p class="hero-lede">讓印花樂的品牌經驗，長成可協作的 AI 工作流程。這次工作坊不是追求立刻做出完美自動化工具，而是把各部門的日常痛點、隱性判斷與零散資料，轉化為能被 AI 協助、能被人檢查、能持續迭代的工作系統。</p>
+      <div class="hero-actions">
+        <a class="button primary" href="#departments">查看部門行動地圖</a>
+        <a class="button" href="#roadmap">看首月推進節奏</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section aria-label="工作坊成果摘要">
+      <div class="inner">
+        <div class="metrics">
+          <div class="metric"><strong>8</strong><span>個部門完成痛點診斷，從生產、設計、業務到門市資料流程皆被盤點。</span></div>
+          <div class="metric"><strong>4</strong><span>項首月優先任務，鎖定高價值、低風險、可回測的 AI 協作起點。</span></div>
+          <div class="metric"><strong>5m</strong><span>財務憑證流程目標：由數小時縮短到 5 分鐘的可驗證模板。</span></div>
+          <div class="metric"><strong>2h</strong><span>門市 ERP 清洗目標：由兩天縮短到 2 小時，讓資料能進入決策。</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="harness">
+      <div class="inner">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">HARNESS ENGINEERING</p>
+            <h2>把混亂輸入，變成可重複、可評估、可追蹤的工作迴路</h2>
+          </div>
+          <p>印花樂目前最珍貴的資產不是單一 AI 工具，而是 18 年累積的品牌、圖像、商品、通路與客戶經驗。Harness Engineering 的任務，是把這些經驗接上清楚的任務框架與回饋機制。</p>
+        </div>
+
+        <div class="story-grid">
+          <article class="story-panel">
+            <h3>工作坊真正做對的事</h3>
+            <p>團隊沒有把 AI 想成神奇按鈕，而是開始練習成為「AI 訓練師」：給背景、設限制、看結果、再追問。設計部願意挑戰不自然的生成圖，門市部願意先用 5 筆資料測公式，這些都是建立可靠 AI 流程的正確起點。</p>
+            <p>這代表組織正在從「靠人即時反應」移向「讓資料與流程非同步運作」。管理者不必永遠在場，經驗也不只留在少數人的腦中。</p>
+          </article>
+          <article class="story-panel">
+            <h3>首要瓶頸：標準化障礙</h3>
+            <p>生產部的 LINE 訊息、門市部的 ERP 人讀資料、業務部散落的 ODM 報價，其實都在指向同一件事：資料若不能被機器讀懂，AI 就只能停在聊天；資料一旦被整理成結構，AI 才能成為流程的一部分。</p>
+            <div class="flow" aria-label="Harness Engineering 流程">
+              <div class="flow-step"><b>Input</b><span>零散訊息、表格、經驗、會議討論</span></div>
+              <div class="flow-step"><b>Task</b><span>定義單一部門可重複任務</span></div>
+              <div class="flow-step"><b>Eval</b><span>設定時間、錯誤率、人工覆核標準</span></div>
+              <div class="flow-step"><b>Feedback</b><span>把修正理由回寫到提示與欄位</span></div>
+              <div class="flow-step"><b>Artifact</b><span>留下模板、看板、SOP、版本紀錄</span></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="agent-architecture">
+      <div class="inner">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">AGENT + SUBAGENT</p>
+            <h2>用主 Agent 統籌，讓子代理分工完成可審核的交付物</h2>
+          </div>
+          <p>這份網站依照 Agent 協作方式整理：主 Agent 負責拆任務、整合與最後審查；Subagent 分別處理資料搜集、資安背景、優點分析、策略規劃、邏輯編修與合規審查，最後再回到人類負責人確認。</p>
+        </div>
+        <div class="agent-grid">
+          <article class="agent-step"><b>MAIN</b><h3>AI 顧問主 Agent</h3><p>拆解會議紀錄、定義頁面架構、統一語氣、整合各子代理成果並完成最終網頁。</p></article>
+          <article class="agent-step"><b>01</b><h3>資料搜集子代理</h3><p>整理 Workspace / Gemini、Ragic、Apps Script、Looker Studio、OCR 等工具建議與落地限制。</p></article>
+          <article class="agent-step"><b>02</b><h3>背景分析子代理</h3><p>針對 Google 企業空間、資料分級、第三方工具風險與部門 SOP 建立安全邊界。</p></article>
+          <article class="agent-step"><b>03</b><h3>優點與策略子代理</h3><p>辨識工作坊已建立的正確觀念，並轉成首月四週的任務、評估與回饋迴路。</p></article>
+          <article class="agent-step"><b>04</b><h3>邏輯編修子代理</h3><p>把會議內容整理成 Hero、互動區塊、表格、洞察、警語與下一步的連貫文案。</p></article>
+          <article class="agent-step"><b>05</b><h3>合規審查子代理</h3><p>逐項檢查使用者需求、內容缺口、來源標示、互動可用性與可追溯性，再由主 Agent 修正。</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="departments">
+      <div class="inner">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">DEPARTMENT MAP</p>
+            <h2>各部門痛點、AI 解方、效益與下一步</h2>
+          </div>
+          <p>每個部門先從一個日常卡點開始，不急著全面自動化。可驗證的小實驗，比一套宏大的系統更能建立信任。</p>
+        </div>
+
+        <div class="department-tabs" role="tablist" aria-label="選擇部門"></div>
+        <div class="department-view">
+          <article class="dept-card" id="dept-card" aria-live="polite"></article>
+          <div class="dept-visual">
+            <div class="impact-strip" id="impact-strip"></div>
+            <article class="insight-card" id="dept-insight"></article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section aria-label="部門完整表格">
+      <div class="inner">
+        <div class="record-title">
+          <p class="section-kicker">WORKSHOP RECORD</p>
+          <h2>AI工作坊會議記錄</h2>
+          <p>依據本次工作坊會議記錄，彙整各部門發表的核心工作痛點、AI 提出的解決方案、預期效益，以及接下來優先要做的事。</p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>部門</th>
+                <th>核心工作痛點</th>
+                <th>AI 提出的解決方案</th>
+                <th>預期效益</th>
+                <th>接下來優先要做的事</th>
+              </tr>
+            </thead>
+            <tbody id="department-table"></tbody>
+          </table>
+        </div>
+        <noscript>
+          <div class="story-panel" style="margin-top:16px">
+            <h3>靜態備份摘要</h3>
+            <p>本頁互動表格需 JavaScript 顯示完整內容。若目前環境關閉 JavaScript，請依會議紀錄核心摘要檢視：生產部聚焦 LINE 訊息與倉儲進度；設計部聚焦拍攝道具與規檔；業務部建立 AI 廠長；行政人資建立提醒與入職指導；財務部導入 Ragic 合併列印；課程部建立 AI 手作老師；行銷部自動化發票與素材整理；門市部建立 ERP 清洗模板。</p>
+          </div>
+        </noscript>
+      </div>
+    </section>
+
+    <section id="tools">
+      <div class="inner">
+        <div class="advice-divider">
+          <p class="section-kicker">POST-WORKSHOP ADVICE</p>
+          <h2>AI對工作坊後的建議</h2>
+          <p>以下建議將工作坊中的部門痛點，轉為可落地的工具選擇、資料治理與首月行動節奏；AI 可協助整理與提醒，最終判斷仍由印花樂團隊把關。</p>
+        </div>
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">TOOL STACK</p>
+            <h2>先用既有 Google Workspace，把日常流程接上 AI</h2>
+          </div>
+          <p>第一階段不必急著買大系統。先用公司已有的 Workspace / Gemini、Sheets、Apps Script、Ragic 與 Looker Studio，把資料入口、提醒、清洗與看板建立起來。</p>
+        </div>
+        <div class="tools-grid">
+          <article class="tool-card"><b>01</b><h3>Google Workspace Gemini</h3><p>信件摘要、文件草稿、會議整理、簡報初稿與低風險內容發想。</p></article>
+          <article class="tool-card"><b>02</b><h3>Sheets + Apps Script</h3><p>把試算表變成提醒、欄位檢查、資料彙整與半自動流程。</p></article>
+          <article class="tool-card"><b>03</b><h3>Ragic</h3><p>把複雜表格升級為有權限、關聯、表單與報表的內部資料庫。</p></article>
+          <article class="tool-card"><b>04</b><h3>Looker Studio</h3><p>將銷售、活動、庫存與客服訊號轉成月會可討論的視覺看板。</p></article>
+          <article class="tool-card"><b>05</b><h3>OCR / 表單 / 清洗</h3><p>用標準欄位與人工覆核，降低憑證、日報、ERP 資料整理成本。</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="security" class="security-section">
+      <div class="inner">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">AI GOVERNANCE</p>
+            <h2>擁抱開放，審慎防範：資料安全是轉型地基</h2>
+          </div>
+          <p>AI 使用的重點不是全面禁止，而是把工具、資料等級、輸入範圍與人工覆核說清楚，避免同事把工作資料帶到不可控的個人 AI 工具。</p>
+        </div>
+
+        <div class="security-grid">
+          <article class="security-card">
+            <h3>資料分級原則</h3>
+            <div class="classification">
+              <div class="class-item"><b>公開</b><span>官網、商品頁、已發布社群，可用於摘要、翻譯、發想。</span></div>
+              <div class="class-item"><b>內部</b><span>一般流程與會議紀錄，優先在公司 Workspace / Gemini 使用。</span></div>
+              <div class="class-item"><b>敏感</b><span>客戶、報價、財務、人事、未公開設計，需去識別化與主管確認。</span></div>
+              <div class="class-item"><b>高敏感</b><span>個資、薪資、合約、帳密、API Key，原則上不可輸入 AI。</span></div>
+            </div>
+          </article>
+          <article class="security-card">
+            <h3>部門使用 SOP</h3>
+            <ul>
+              <li>使用前先判斷資料等級，能摘要就不貼全文。</li>
+              <li>公司資料優先使用公司帳號與核准的 Workspace / Gemini。</li>
+              <li>輸入前移除姓名、電話、地址、訂單編號、合作條件與金額等識別資訊。</li>
+              <li>AI 產出標示為草稿，涉及品牌、財務、客戶、合約與對外發布皆需人工核准。</li>
+              <li>重要任務保留原始資料、AI 草稿、人工修訂版與採用結果。</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="advice">
+      <div class="inner">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">AI STRATEGIC ADVICE</p>
+            <h2>AI 對工作坊各部門發表的洞察與建議</h2>
+          </div>
+          <p>以下從第一性原理、拉長時間、破框與反慣性思維提出建議。它們不是定論，而是讓管理層與部門負責人重新看見問題結構的角度。</p>
+        </div>
+
+        <div class="advice-grid">
+          <article class="advice-card">
+            <b>FIRST PRINCIPLES</b>
+            <h3>先問：真正要降低的是哪一種摩擦？</h3>
+            <p>不要從「想用哪個 AI 工具」開始，而要從摩擦開始：等待、找資料、重複輸入、反覆催促、格式不一、判斷無法傳承。AI 的第一個價值，是降低這些摩擦。</p>
+          </article>
+          <article class="advice-card">
+            <b>GOD VIEW / LONG VIEW</b>
+            <h3>用上帝視角拉長時間，把一年後會重複發生的事做成模板</h3>
+            <p>每一次報價、拍攝、憑證、日報、客服諮詢，都不是單次事件，而是未來資料庫的訓練樣本。現在留下欄位、版本與修正理由，半年後才會看見複利。</p>
+          </article>
+          <article class="advice-card">
+            <b>BREAK FRAME</b>
+            <h3>不要只自動化舊流程，也要質疑流程本身</h3>
+            <p>若資料一開始就用錯格式，自動化只會把錯誤放大。門市 ERP 與生產 LINE 訊息的案例提醒我們：先重設資料入口，再談 AI 效率。</p>
+          </article>
+          <article class="advice-card">
+            <b>ANTI-INERTIA</b>
+            <h3>把「靠資深同仁記得」改成「系統預設會提醒」</h3>
+            <p>組織慣性常把穩定建立在少數人的記憶與即時反應上。AI 轉型真正要做的，是讓提醒、查找、彙整與初稿成為系統預設，讓人回到判斷與創造。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="roadmap">
+      <div class="inner">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">FIRST MONTH ROADMAP</p>
+            <h2>未來四週：用小實驗建立轉型信任</h2>
+          </div>
+          <p>首月目標不是把所有流程 AI 化，而是讓四個代表性任務跑完一次「資料整理、AI 協作、人工覆核、回饋修正」的完整循環。</p>
+        </div>
+        <div class="timeline">
+          <article class="timeline-card">
+            <h3>第 1 週：定義任務</h3>
+            <ul>
+              <li>各組提交解題任務與工作重點描述。</li>
+              <li>列出資料來源、欄位、負責人與不可輸入 AI 的資料。</li>
+            </ul>
+          </article>
+          <article class="timeline-card">
+            <h3>第 2 週：建立模板</h3>
+            <ul>
+              <li>設計部完成拍攝道具清單模板。</li>
+              <li>門市部建立 ERP 清洗公式與測試資料集。</li>
+            </ul>
+          </article>
+          <article class="timeline-card">
+            <h3>第 3 週：小量試跑</h3>
+            <ul>
+              <li>業務部啟動 AI 廠長原型，先接 2022 年後 ODM 報價片段。</li>
+              <li>財務部完成 Ragic 合併列印憑證測試。</li>
+            </ul>
+          </article>
+          <article class="timeline-card">
+            <h3>第 4 週：評估回寫</h3>
+            <ul>
+              <li>記錄省下時間、錯誤率、人工修正點與同仁使用阻力。</li>
+              <li>把修正寫回提示詞、欄位規則與部門 SOP。</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="warning">
+      <div class="inner">
+        <div class="warning-box">
+          <div>
+            <p class="section-kicker">AI NOTICE</p>
+            <h2>僅為 AI 建議之警語</h2>
+          </div>
+          <p>本頁所整理之工作坊內容、AI 產出範例、部門解法與策略建議，僅作為內部討論、流程盤點與後續規劃參考，不代表公司正式決策、法律意見、資安承諾或最終對外說法。所有涉及客戶資料、個人資料、商業機密、財務、合約、法務、品牌發布、圖像授權與商品決策之內容，均須依印花樂內部流程由相關負責人審閱、修正與核准後方可使用。</p>
+        </div>
+        <section id="sources" class="footer-sources">
+          <div class="section-head">
+            <div>
+              <p class="section-kicker">SOURCE TRACE</p>
+              <h2>資料來源與整理方式</h2>
+            </div>
+            <p>本頁以使用者提供的完整會議記錄為主要來源，並由 Agent / Subagent 依職能拆解、彙整、審查後產出。頁面中的 AI 建議均標示為內部討論參考，需由印花樂負責人確認後使用。</p>
+          </div>
+          <div class="source-list">
+            <article class="source-item">
+              <b>會議紀錄來源</b>
+              <p>「印花樂 AI 工作坊：各部門痛點診斷與首月轉型行動計畫報告」，包含 8 個部門痛點、AI 解法、預期效益、首月任務、對話心得與資安方針。</p>
+            </article>
+            <article class="source-item">
+              <b>圖片來源</b>
+              <p>Hero 與頁面配圖取自 <a href="https://www.inblooom.com/" target="_blank" rel="noreferrer">印花樂 inBlooom 官網公開頁面</a>，本地保存於 `assets/inblooom-hero-single.jpg` 與 `assets/inblooom-detail.jpg`，擷取日期：2026-05-14。</p>
+            </article>
+            <article class="source-item">
+              <b>整理方法</b>
+              <p>依 Harness Engineering 轉換為 Input、Task、Eval、Feedback、Artifact，並將各部門內容轉為互動卡、總表、首月路線圖、資安 SOP 與 AI 策略建議。</p>
+            </article>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="inner footer-bottom">
+      <span>印花樂 AI 工作坊紀錄資訊網站｜依會議紀錄與 Harness Engineering 框架整理</span>
+      <span>圖片來源：印花樂官網公開頁面；資料來源：工作坊會議記錄與 AI 子代理整理</span>
+    </div>
+  </footer>
+
+  <script>
+    const departments = [
+      {
+        name: "生產部",
+        tags: ["LINE 訊息", "非同步管理", "倉儲透明"],
+        pain: "貨量龐大，包裝與倉儲分配高度依賴人為直覺；LINE 訊息碎片化，進度難以回溯與追蹤。",
+        solution: "用 AI 擷取 LINE 訊息關鍵字，建立非同步進度追蹤與自動化數量彙整，逐步形成可查詢的進度紀錄。",
+        benefit: "降低人為判斷誤差，讓倉儲管理從口頭同步轉向透明化、可追蹤的資料流程。",
+        next: "先挑選一條常見包裝流程，定義訊息格式、關鍵字、狀態欄位與人工確認節點。",
+        eval: "追蹤漏單率、查找進度時間、需要主管即時介入的次數。",
+        artifact: "LINE 摘要模板、進度欄位表、異常回報 SOP。",
+        insight: "生產部的關鍵不是讓 AI 取代調度，而是讓調度依據不再只留在即時聊天裡。先把訊息變成狀態，才能讓管理從待命改成回顧與例外處理。",
+        lens: {
+          first: "真正問題不是訊息太多，而是訊息沒有變成狀態。",
+          god: "拉長半年看，今日每次進度回報都是未來產能預測的樣本。",
+          break: "不要只自動整理 LINE，應重設哪些訊息必須進入表單或欄位。",
+          anti: "把靠主管追問改成系統預設提醒例外。"
+        }
+      },
+      {
+        name: "設計部",
+        tags: ["拍攝道具", "文案導向", "規檔"],
+        pain: "每半年規檔繁瑣，每月拍攝道具準備耗時；AI 產圖容易不自然，仍需大量人工修圖。",
+        solution: "暫避複雜圖像生成，改以文案邏輯整理拍攝需求、道具清單、畫面情境與規檔建議。",
+        benefit: "避開目前 AI 圖像的技術短板，縮短 30% 以上拍攝前置準備時間。",
+        next: "建立拍攝道具清單模板：主題、商品、情境、道具、色彩、禁忌、參考畫面與負責人。",
+        eval: "比較每月拍攝前置工時、缺漏道具次數、拍攝現場臨時修改比例。",
+        artifact: "拍攝 brief 模板、道具清單、規檔命名規則。",
+        insight: "設計部已經做對一件重要的事：不是勉強接受不自然的 AI 圖，而是要求 AI 轉去做它更擅長的整理與發想。這是人主導工具的成熟姿態。",
+        lens: {
+          first: "設計效率的底層不是產圖，而是清楚的情境、道具與限制。",
+          god: "拉長一年看，每次拍攝 brief 都能累積成品牌視覺知識庫。",
+          break: "暫停追求 AI 直接完成成品，先讓 AI 成為前期整理者。",
+          anti: "把臨場補道具改成拍攝前的結構化檢查。"
+        }
+      },
+      {
+        name: "業務部",
+        tags: ["ODM 報價", "AI 廠長", "成本趨勢"],
+        pain: "跨部門詢價流程過長，過往 ODM 案例數據散落，也缺乏即時外部成本趨勢參考。",
+        solution: "建立虛擬 AI 廠長資料庫，整合 2022 年至今 ODM 報價紀錄、材質條件與外部市場新聞。",
+        benefit: "提升報價精準度，將跨部門等待時間轉化為即時資料輔助判斷。",
+        next: "先整理 20 筆具代表性的 ODM 報價案例，建立欄位與查詢規則，再進行原型測試。",
+        eval: "比較初步報價時間、人工補問次數、報價偏差與資料可追溯性。",
+        artifact: "ODM 報價資料表、材質趨勢摘要、AI 廠長提示詞。",
+        insight: "業務部的 AI 廠長不應只是問答機，而應是商務記憶系統。它要回答的不只是多少錢，而是為什麼這樣估、依據來自哪裡、哪些條件需要人工談判。",
+        lens: {
+          first: "報價的本質是條件比對與風險估算，不只是查歷史價格。",
+          god: "拉長三年看，ODM 案例會變成印花樂的商務判斷資產。",
+          break: "不要等跨部門回覆才開始估，先讓 AI 提出需補問的條件。",
+          anti: "把個人記憶中的案例改成可查詢的組織記憶。"
+        }
+      },
+      {
+        name: "行政／人資",
+        tags: ["提醒", "入職引導", "碎念成本"],
+        pain: "提醒、工讀生入職引導與規則說明高度瑣碎，管理層需要投入大量人力催促成本。",
+        solution: "建立自動化提醒機制與 AI 虛擬入職指導員，讓常見規則、流程與時程提醒自動送達。",
+        benefit: "降低流程瓶頸與管理者反覆提醒的負擔，讓行政人資回到例外處理與文化承接。",
+        next: "盤點入職前七天最常被問的問題，整理成 FAQ、文件連結與提醒節點。",
+        eval: "追蹤新進同仁重複提問量、未完成事項比例、主管催促次數。",
+        artifact: "入職 FAQ、提醒流程、內部規則知識庫。",
+        insight: "行政人資的 AI 化不是冷冰冰地把人交給系統，而是把固定資訊交給系統，讓人把時間留給關係、理解與判斷。",
+        lens: {
+          first: "行政摩擦來自規則重複傳遞，而不是同仁不願意配合。",
+          god: "拉長一季看，每次新人提問都是入職系統要補強的訊號。",
+          break: "不要把催促做得更快，應讓流程自己顯示未完成狀態。",
+          anti: "把碎念成本改成自動提醒與例外關懷。"
+        }
+      },
+      {
+        name: "財務部",
+        tags: ["Ragic", "憑證", "5 分鐘"],
+        pain: "憑證與發票清單處理耗時，每兩個月需花數小時人工操作與格式整理。",
+        solution: "導入 Ragic 合併列印優化功能，精準對接會計憑證格式，形成可重複使用的自動化模板。",
+        benefit: "將憑證處理時間由數小時縮短至 5 分鐘，並降低格式錯誤。",
+        next: "先完成一套憑證模板與 10 筆測試資料，確認欄位、格式、金額與日期皆可人工覆核。",
+        eval: "追蹤處理時間、欄位錯誤率、重印次數與人工修正點。",
+        artifact: "Ragic 合併列印模板、欄位對照表、覆核清單。",
+        insight: "財務部最適合做成首月示範案例，因為任務邊界清楚、效益可量化、風險可用覆核控管。這會是建立跨部門信任的第一個戰果。",
+        lens: {
+          first: "財務效率的本質是欄位正確、格式固定、覆核清楚。",
+          god: "拉長一年看，穩定模板會釋放大量重複行政時間。",
+          break: "不要讓人適應表格，應讓表格對接憑證格式。",
+          anti: "把每次重新整理改成一次建立、每期覆核。"
+        }
+      },
+      {
+        name: "課程部",
+        tags: ["手作知識", "AI 老師", "客服減量"],
+        pain: "客戶缺乏基礎手作知識，客服需要反覆建立溝通共識，單筆諮詢常被基礎問題拉長。",
+        solution: "建立虛擬 AI 手作老師，先提供線上基礎知識引導、需求分析與課程前 FAQ。",
+        benefit: "預計縮短單筆諮詢時間 30 至 60 分鐘，讓客服聚焦在個案需求與體驗設計。",
+        next: "整理 30 個最常見手作問題，建立標準答案、圖片範例與需轉人工的界線。",
+        eval: "追蹤諮詢時間、轉人工比例、客戶滿意度與錯誤引導案例。",
+        artifact: "手作 FAQ、AI 回答規範、人工轉接條件。",
+        insight: "課程部要避免讓 AI 裝懂手感。AI 可以先補知識落差，但材料觸感、現場安全與學員情緒仍需要人把關。",
+        lens: {
+          first: "客服時間被拉長，是因為基礎共識尚未建立。",
+          god: "拉長半年看，常見問題會形成課程銷售與教學設計資料庫。",
+          break: "不要只回答問題，應讓 AI 先判斷客戶適合哪種課程。",
+          anti: "把每次從零說明改成先自助理解、再人工深化。"
+        }
+      },
+      {
+        name: "行銷部",
+        tags: ["發票下載", "素材搜尋", "12 小時"],
+        pain: "廣告發票自動下載、多平台商修與素材搜尋耗時，低價值重複勞動分散創意時間。",
+        solution: "導入發票自動下載存檔工具，並用 AI 輔助生成拍攝參考畫面、文案初稿與素材分類。",
+        benefit: "每月可節省約 12 小時低價值重複勞動，讓行銷回到品牌敘事與策略判斷。",
+        next: "先標準化廣告發票命名與存檔路徑，再建立文案初稿的品牌語氣檢核表。",
+        eval: "追蹤每月省下時數、找素材時間、文案人工修改比例。",
+        artifact: "發票存檔規則、素材標籤表、品牌語氣檢核表。",
+        insight: "行銷部不應追求 AI 寫出最終文案，而應要求 AI 提供可快速比較的方向。真正的品牌語氣，仍要由印花樂的人確認。",
+        lens: {
+          first: "行銷創意被卡住，常是因為低價值整理吃掉注意力。",
+          god: "拉長一年看，素材標籤與文案版本會累積成品牌語氣資料。",
+          break: "不要讓 AI 直接定稿，讓 AI 先生成可比較的方向。",
+          anti: "把臨時找素材改成平時就可搜尋的資產庫。"
+        }
+      },
+      {
+        name: "門市部",
+        tags: ["ERP 清洗", "人讀轉機讀", "資料決策"],
+        pain: "每月 1200+ 筆 ERP 數據是人讀格式，難以直接進行機器分析，導致整理與決策延遲。",
+        solution: "用 AI 輔助 Excel 公式清洗，將非結構化資料轉換為機器讀取格式。",
+        benefit: "資料清洗由兩天縮短至 2 小時，讓門市回饋更快進入銷售與商品決策。",
+        next: "先用 5 筆資料驗證公式，再擴大到 50 筆、200 筆與全量資料。",
+        eval: "追蹤清洗時間、公式錯誤率、人工修正欄位與可視覺化指標數量。",
+        artifact: "ERP 清洗模板、欄位規則、錯誤案例庫。",
+        insight: "門市部展示的是從人讀到機讀的範式轉移。AI 不只是幫忙做表，而是迫使組織重新定義什麼叫做可決策的資料。",
+        lens: {
+          first: "決策延遲的底層原因，是資料格式無法被機器穩定讀取。",
+          god: "拉長一年看，清洗模板會讓門市訊號更快回到商品與行銷決策。",
+          break: "不要只修 Excel，應回頭定義 ERP 匯出資料的理想欄位。",
+          anti: "把每月重做改成一次清洗規則、持續累積例外。"
+        }
+      }
+    ];
+
+    const tabs = document.querySelector(".department-tabs");
+    const card = document.querySelector("#dept-card");
+    const impactStrip = document.querySelector("#impact-strip");
+    const insight = document.querySelector("#dept-insight");
+    const tableBody = document.querySelector("#department-table");
+
+    function renderTable() {
+      tableBody.innerHTML = departments.map((dept) => `
+        <tr>
+          <td>${dept.name}</td>
+          <td>${dept.pain}</td>
+          <td>${dept.solution}</td>
+          <td>${dept.benefit}</td>
+          <td>${dept.next}</td>
+        </tr>
+      `).join("");
+    }
+
+    function renderTabs(activeIndex = 0) {
+      tabs.innerHTML = departments.map((dept, index) => `
+        <button class="tab" id="dept-tab-${index}" role="tab" aria-selected="${index === activeIndex}" aria-controls="dept-card" tabindex="${index === activeIndex ? 0 : -1}" data-index="${index}">${dept.name}</button>
+      `).join("");
+    }
+
+    function renderDepartment(index) {
+      const dept = departments[index];
+      card.innerHTML = `
+        <div class="dept-meta">${dept.tags.map((tag) => `<span class="pill">${tag}</span>`).join("")}</div>
+        <h3>${dept.name}</h3>
+        <div class="dept-fields">
+          <div class="dept-field"><b>核心工作痛點</b><p>${dept.pain}</p></div>
+          <div class="dept-field"><b>AI 提出的解決方案</b><p>${dept.solution}</p></div>
+          <div class="dept-field"><b>接下來優先要做的事</b><p>${dept.next}</p></div>
+        </div>
+      `;
+      impactStrip.innerHTML = `
+        <div class="impact"><b>預期效益</b><span>${dept.benefit}</span></div>
+        <div class="impact"><b>評估方式</b><span>${dept.eval}</span></div>
+        <div class="impact"><b>可追蹤產物</b><span>${dept.artifact}</span></div>
+      `;
+      insight.innerHTML = `
+        <h4>AI 顧問洞察</h4>
+        <p>${dept.insight}</p>
+        <div class="lens-grid" aria-label="${dept.name} 四種思維建議">
+          <div class="lens"><b>第一性原理</b><span>${dept.lens.first}</span></div>
+          <div class="lens"><b>上帝視角／拉長時間</b><span>${dept.lens.god}</span></div>
+          <div class="lens"><b>破框</b><span>${dept.lens.break}</span></div>
+          <div class="lens"><b>反慣性思維</b><span>${dept.lens.anti}</span></div>
+        </div>
+      `;
+      document.querySelectorAll(".tab").forEach((tab, tabIndex) => {
+        tab.setAttribute("aria-selected", String(tabIndex === index));
+        tab.setAttribute("tabindex", tabIndex === index ? "0" : "-1");
+      });
+      card.setAttribute("role", "tabpanel");
+      card.setAttribute("aria-labelledby", `dept-tab-${index}`);
+    }
+
+    tabs.addEventListener("click", (event) => {
+      const button = event.target.closest("button[data-index]");
+      if (!button) return;
+      renderDepartment(Number(button.dataset.index));
+    });
+
+    tabs.addEventListener("keydown", (event) => {
+      const current = event.target.closest("button[data-index]");
+      if (!current) return;
+      const currentIndex = Number(current.dataset.index);
+      let nextIndex = currentIndex;
+      if (event.key === "ArrowRight") nextIndex = (currentIndex + 1) % departments.length;
+      if (event.key === "ArrowLeft") nextIndex = (currentIndex - 1 + departments.length) % departments.length;
+      if (event.key === "Home") nextIndex = 0;
+      if (event.key === "End") nextIndex = departments.length - 1;
+      if (nextIndex === currentIndex && !["Home", "End"].includes(event.key)) return;
+      event.preventDefault();
+      renderDepartment(nextIndex);
+      document.querySelectorAll(".tab")[nextIndex].focus();
+    });
+
+    renderTable();
+    renderTabs();
+    renderDepartment(0);
+  </script>
+</body>
+</html>
