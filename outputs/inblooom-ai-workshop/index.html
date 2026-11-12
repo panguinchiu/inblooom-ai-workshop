@@ -919,6 +919,36 @@
         padding: 20px;
       }
     }
+
+    /* ---- 學員作品牆 ---- */
+    .showcase-grid { display: grid; grid-template-columns: minmax(300px, 400px) minmax(0, 1fr); gap: 24px; align-items: start; }
+    .submit-card { padding: 26px; background: rgba(255, 253, 248, .94); border: 1px solid var(--line); border-radius: 8px; box-shadow: var(--shadow); }
+    .submit-card h3 { margin-top: 0; }
+    .submit-card label { display: block; margin: 12px 0 4px; font-weight: 700; font-size: 15px; }
+    .submit-card label small { color: var(--muted); font-weight: 400; }
+    .submit-card input, .submit-card textarea { width: 100%; padding: 10px 12px; border: 1px solid var(--line); border-radius: 6px; background: #fff; color: var(--ink); font: inherit; font-size: 16px; }
+    .submit-card input:focus, .submit-card textarea:focus { outline: 2px solid var(--teal); outline-offset: 1px; }
+    .submit-card textarea { min-height: 76px; resize: vertical; }
+    .submit-card .hp { position: absolute; left: -9999px; }
+    .submit-btn { margin-top: 18px; width: 100%; min-height: 46px; border: 0; border-radius: 999px; background: var(--rose); color: #fffdf8; font: inherit; font-weight: 800; cursor: pointer; }
+    .submit-btn:disabled { opacity: .6; cursor: wait; }
+    .submit-msg { min-height: 1.5em; margin: 10px 0 0; font-size: 15px; }
+    .submit-msg.ok { color: var(--teal); }
+    .submit-msg.err { color: #b03a48; }
+    .gallery-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 12px; }
+    .gallery-head b { font-size: 18px; }
+    .gallery-refresh { border: 1px solid var(--line); background: transparent; border-radius: 999px; padding: 6px 14px; font: inherit; font-size: 14px; cursor: pointer; color: var(--ink); }
+    .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; }
+    .work-card { display: flex; flex-direction: column; gap: 6px; padding: 18px; background: rgba(255, 253, 248, .9); border: 1px solid var(--line); border-top: 4px solid var(--teal); border-radius: 8px; text-decoration: none; transition: transform .2s ease, box-shadow .2s ease; min-width: 0; }
+    .work-card:nth-child(3n+2) { border-top-color: var(--rose); }
+    .work-card:nth-child(3n) { border-top-color: var(--gold); }
+    .work-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+    .work-card h4 { margin: 0; font-size: 18px; line-height: 1.4; }
+    .work-card .meta { color: var(--muted); font-size: 14px; }
+    .work-card p { margin: 0; font-size: 15px; }
+    .work-card .host { margin-top: auto; padding-top: 6px; color: var(--teal); font-size: 13px; font-weight: 700; overflow-wrap: anywhere; }
+    .gallery-empty { padding: 28px; border: 1px dashed var(--line); border-radius: 8px; color: var(--muted); text-align: center; }
+    @media (max-width: 860px) { .showcase-grid { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
@@ -930,6 +960,7 @@
         <a href="#harness">Harness Engineering</a>
         <a href="#security">資料安全</a>
         <a href="#advice">AI 洞察</a>
+        <a href="#showcase">學員作品</a>
       </div>
     </nav>
     <div class="hero-content">
@@ -939,6 +970,7 @@
       <div class="hero-actions">
         <a class="button primary" href="#departments">查看部門行動地圖</a>
         <a class="button" href="#roadmap">看首月推進節奏</a>
+        <a class="button" href="#showcase">上傳我的作品</a>
       </div>
     </div>
   </header>
@@ -1188,6 +1220,43 @@
               <li>把修正寫回提示詞、欄位規則與部門 SOP。</li>
             </ul>
           </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="showcase">
+      <div class="inner">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">PARTICIPANT SHOWCASE</p>
+            <h2>學員作品牆：把你做的 HTML 放上來</h2>
+          </div>
+          <p>把你在工作坊做出來的網頁網址貼上來（例如 Claude Artifact、GitHub Pages、Netlify 等公開連結），送出後會出現在右側作品牆，所有人都能點開互相觀摩。同一個網址重送會更新原本那筆。</p>
+        </div>
+        <div class="showcase-grid">
+          <form class="submit-card" id="submit-form" novalidate>
+            <h3>上傳我的作品</h3>
+            <label for="f-name">姓名 <small>必填</small></label>
+            <input id="f-name" name="name" maxlength="40" required autocomplete="name">
+            <label for="f-team">部門／組別</label>
+            <input id="f-team" name="team" maxlength="40" placeholder="例：設計部、第 3 組">
+            <label for="f-title">作品名稱 <small>必填</small></label>
+            <input id="f-title" name="title" maxlength="80" required>
+            <label for="f-url">HTML 網址 <small>必填，需以 https:// 開頭</small></label>
+            <input id="f-url" name="url" type="url" maxlength="500" required placeholder="https://">
+            <label for="f-note">一句話簡介</label>
+            <textarea id="f-note" name="note" maxlength="300" placeholder="這個網頁解決了什麼問題？"></textarea>
+            <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <button class="submit-btn" type="submit">送出作品</button>
+            <p class="submit-msg" id="submit-msg" role="status" aria-live="polite"></p>
+          </form>
+          <div>
+            <div class="gallery-head">
+              <b id="gallery-count">作品牆</b>
+              <button class="gallery-refresh" type="button" id="gallery-refresh">重新整理</button>
+            </div>
+            <div class="gallery" id="gallery"><div class="gallery-empty">載入中...</div></div>
+          </div>
         </div>
       </div>
     </section>
@@ -1457,6 +1526,69 @@
     renderTable();
     renderTabs();
     renderDepartment(0);
+  </script>
+  <script>
+    // 學員作品牆：後端為 Google Apps Script（見 apps-script/README.md）
+    const SUBMIT_API = "";
+    (function () {
+      const form = document.getElementById('submit-form');
+      const msg = document.getElementById('submit-msg');
+      const gallery = document.getElementById('gallery');
+      const count = document.getElementById('gallery-count');
+      const btn = form.querySelector('.submit-btn');
+      const esc = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+      const isUrl = v => { try { const u = new URL(v); return u.protocol === 'https:' || u.protocol === 'http:'; } catch (e) { return false; } };
+      const say = (text, cls) => { msg.textContent = text; msg.className = 'submit-msg ' + (cls || ''); };
+
+      function render(items) {
+        count.textContent = '作品牆（' + items.length + ' 件）';
+        if (!items.length) { gallery.innerHTML = '<div class="gallery-empty">還沒有作品，成為第一個上傳的人吧。</div>'; return; }
+        gallery.innerHTML = items.filter(it => isUrl(it.url)).map(it => {
+          const host = new URL(it.url).hostname;
+          const who = [it.name, it.team].filter(Boolean).map(esc).join('｜');
+          return '<a class="work-card" href="' + esc(it.url) + '" target="_blank" rel="noopener noreferrer">' +
+            '<h4>' + esc(it.title) + '</h4><span class="meta">' + who + '</span>' +
+            (it.note ? '<p>' + esc(it.note) + '</p>' : '') +
+            '<span class="host">' + esc(host) + ' →</span></a>';
+        }).join('');
+      }
+
+      async function load() {
+        if (!SUBMIT_API) { gallery.innerHTML = '<div class="gallery-empty">作品牆收件功能尚未啟用（管理員尚未設定後端網址）。</div>'; return; }
+        try {
+          const res = await fetch(SUBMIT_API, { cache: 'no-store' });
+          const data = await res.json();
+          render(data.items || []);
+        } catch (e) {
+          gallery.innerHTML = '<div class="gallery-empty">作品牆暫時載入失敗，請稍後按「重新整理」。</div>';
+        }
+      }
+
+      form.addEventListener('submit', async ev => {
+        ev.preventDefault();
+        const fd = Object.fromEntries(new FormData(form).entries());
+        Object.keys(fd).forEach(k => fd[k] = String(fd[k]).trim());
+        if (fd.url && !/^https?:\/\//i.test(fd.url)) fd.url = 'https://' + fd.url;
+        if (!fd.name || !fd.title || !fd.url) return say('請填寫姓名、作品名稱與網址。', 'err');
+        if (!isUrl(fd.url)) return say('網址格式不正確，請確認後再送出。', 'err');
+        if (!SUBMIT_API) return say('收件功能尚未啟用，請通知講師。', 'err');
+        btn.disabled = true; say('送出中...');
+        try {
+          // 用 text/plain 避免 CORS 預檢，Apps Script 可直接讀取
+          const res = await fetch(SUBMIT_API, { method: 'POST', body: JSON.stringify(fd) });
+          const data = await res.json();
+          if (!data.ok) throw new Error(data.error || '送出失敗');
+          say('已送出，作品已加入作品牆。', 'ok');
+          form.reset();
+          load();
+        } catch (e) {
+          say(e.message && e.message !== 'Failed to fetch' ? e.message : '送出失敗，請檢查網路後再試一次。', 'err');
+        } finally { btn.disabled = false; }
+      });
+
+      document.getElementById('gallery-refresh').addEventListener('click', load);
+      load();
+    })();
   </script>
 </body>
 </html>
